@@ -37,7 +37,9 @@ export class CreateProductDTO{
         if (stock<0) {
             throw new Error('price should be greater that 0');
         }
-        
+        if (!imageUrl || typeof imageUrl !=='string') {
+            throw new Error('imageUrl is required');
+        }
 
         return new CreateProductDTO(name, description, price, stock, imageUrl)
     }

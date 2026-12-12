@@ -17,7 +17,7 @@ export const isAuthMiddleware = async (req:Request, res:Response, next:NextFunct
             return res.status(401).json({message:'forbidden'});
         }
         if(!user.isActive){
-          return res.status(403).json({message:'forbidden'});  
+            return res.status(403).json({message:'forbidden'});  
         }
         req.user=user;
 

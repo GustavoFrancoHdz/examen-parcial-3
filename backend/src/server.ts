@@ -23,6 +23,7 @@ export class Server{
         this.server.use(express.json());
         this.server.use(cors({origin: this.origin}));
         this.server.use('/api',options.routes);
+        
     }
 
     start(){

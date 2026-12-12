@@ -4,10 +4,10 @@
 
 SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-CREATE DATABASE IF NOT EXISTS `pos_repaso`
+CREATE DATABASE IF NOT EXISTS `examen_parcial_3`
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-USE `pos_repaso`;
+USE `examen_parcial_3`;
 
 CREATE TABLE IF NOT EXISTS `Products` (
   `id` INT NOT NULL AUTO_INCREMENT,

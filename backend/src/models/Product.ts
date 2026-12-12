@@ -9,6 +9,8 @@ interface IProduct extends Model {
     price: number,
     stock: number,
     imageUrl: string,
+    categoryId: number,
+    brandId: number,
     //TODO: add categoryId and brandId
     // categoryId: number,
     isActive: boolean,
@@ -40,10 +42,14 @@ const Product = sequelize.define<IProduct>(
             type: DataTypes.INTEGER,
             allowNull: false,   
         },
-        // categoryId:{
-        //     type: DataTypes.INTEGER,
-        //     allowNull: false,
-        // },
+        categoryId:{
+            type: DataTypes.INTEGER,
+            allowNull: false,
+        },
+        brandId:{
+            type: DataTypes.INTEGER,
+            allowNull: false,
+        },
         imageUrl: {
             type: DataTypes.STRING,
             allowNull: true,

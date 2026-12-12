@@ -6,13 +6,15 @@ import { Footer } from './components/organisms/Footer'
 import { Header } from './components/organisms/Header'
 import { ProductContainer } from './features/products/components/ProductContainer'
 import { getProducts } from './features/products/services/products.service'
-import type { ProductsResponse } from './features/products/types'
-
+import type { BrandsResponse, ProductsResponse } from './features/products/types'
+import { getBrands } from './features/products/services/brands.service'
+import { BrandContainer } from './features/products/components/BrandContainer'
 const pageSize = 10
 
 function App() {
   const [page, setPage] = useState(1)
   const [response, setResponse] = useState<ProductsResponse | null>(null)
+  const [brandResponse, setBrandResponse] = useState<BrandsResponse | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
 
@@ -37,7 +39,26 @@ function App() {
       }
     }
 
+    async function loadBrands() {
+      try {
+        const data = await getBrands(page, pageSize)
+
+        if (!ignoreResult) {
+          setBrandResponse(data)
+        }
+      } catch {
+        if (!ignoreResult) {
+          setHasError(true)
+        }
+      } finally {
+        if (!ignoreResult) {
+          setIsLoading(false)
+        }
+      }
+    }
+
     void loadProducts()
+    void loadBrands()
     return () => {
       ignoreResult = true
     }
@@ -50,6 +71,7 @@ function App() {
   }
 
   const totalPages = response ? Math.ceil(response.count / response.limit) : 0
+  const totalBrandPages = brandResponse ? Math.ceil(brandResponse.count / brandResponse.limit) : 0
   const slides = response?.data.flatMap(({ id, name, imageUrl }) => (
     imageUrl?.trim() ? [{ id, title: name, imageUrl }] : []
   )) ?? []
@@ -78,6 +100,31 @@ function App() {
         <Pagination
           page={page}
           totalPages={totalPages}
+          isLoading={isLoading}
+          onPageChange={changePage}
+        />
+      </main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8">
+        <h1 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">Marcas</h1>
+
+        {isLoading && <Spinner label="Cargando marcas…" />}
+        {!isLoading && hasError && (
+          <p role="alert" className="text-red-700">No se pudieron cargar las marcas.</p>
+        )}
+        {!isLoading && !hasError && brandResponse && (
+          brandResponse.data.length > 0
+            ? (
+              <>
+                <Carousel slides={slides} onSelect={(id) => document.getElementById(`product-${id}`)?.focus()} />
+                <BrandContainer brands={brandResponse.data} />
+              </>
+            )
+            : <p role="status">No hay marcas para mostrar.</p>
+        )}
+
+        <Pagination
+          page={page}
+          totalPages={totalBrandPages}
           isLoading={isLoading}
           onPageChange={changePage}
         />
